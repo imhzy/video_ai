@@ -1,0 +1,272 @@
+<template id="s6-aftermath-template">
+  <div id="root" data-composition-id="s6-aftermath" data-width="1920" data-height="1080">
+    <style>
+      @font-face {
+        font-family: "FZCuHeiSong";
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: block;
+        src: url("assets/fonts/FZCuHeiSong.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "NotoSansSC";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      }
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--color-paper, #F6D8BE);
+        color: var(--color-ink, #161412);
+        font-family: "NotoSansSC", sans-serif;
+      }
+      #root * {
+        box-sizing: border-box;
+      }
+      .s6-grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.55;
+        background:
+          radial-gradient(circle, rgba(22, 20, 18, 0.045) 1px, transparent 1px) 0 0 / 26px 26px;
+      }
+      .s6-stage {
+        position: absolute;
+        inset: 0;
+        padding: 64px 96px;
+      }
+      .s6-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-top: 4px solid #161412;
+        border-bottom: 2px solid #161412;
+        padding: 14px 0 16px 0;
+      }
+      .s6-header-title {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      .s6-header-meta {
+        font-family: "Space Mono", "NotoSansSC", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #4A3E36;
+      }
+      .s6-body {
+        position: relative;
+        height: 830px;
+        margin-top: 38px;
+      }
+      .s6-bailout {
+        position: absolute;
+        inset: 0;
+      }
+      .s6-kicker {
+        font-size: 30px;
+        font-weight: 700;
+        color: #A61C14;
+        letter-spacing: 0.05em;
+        margin-bottom: 14px;
+      }
+      .s6-headline {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 62px;
+        font-weight: 700;
+        line-height: 1.16;
+        color: #161412;
+        margin-bottom: 40px;
+      }
+      .s6-decree-cols {
+        display: flex;
+        border-top: 3px solid #161412;
+        border-bottom: 3px solid #161412;
+        background: #FBF1E6;
+        height: 490px;
+      }
+      .s6-col {
+        flex: 1;
+        padding: 46px 52px;
+        position: relative;
+      }
+      .s6-col-right {
+        border-left: 3px solid #161412;
+      }
+      .s6-col-tag {
+        font-family: "Space Mono", "NotoSansSC", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #4A3E36;
+        margin-bottom: 18px;
+      }
+      .s6-col-num-green {
+        font-family: "Oswald", sans-serif;
+        font-variant-numeric: tabular-nums;
+        font-size: 144px;
+        font-weight: 700;
+        line-height: 0.96;
+        color: #154734;
+        margin-bottom: 24px;
+      }
+      .s6-col-num-red {
+        font-family: "Oswald", sans-serif;
+        font-variant-numeric: tabular-nums;
+        font-size: 144px;
+        font-weight: 700;
+        line-height: 0.96;
+        color: #A61C14;
+        margin-bottom: 24px;
+      }
+      .s6-col-title {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 42px;
+        font-weight: 700;
+        color: #161412;
+        margin-bottom: 16px;
+      }
+      .s6-col-desc {
+        font-size: 32px;
+        line-height: 1.45;
+        color: #3B312A;
+      }
+      .s6-stamp {
+        position: absolute;
+        right: 48px;
+        top: 44px;
+        border: 5px solid #A61C14;
+        padding: 10px 26px;
+        font-family: "FZCuHeiSong", serif;
+        font-size: 40px;
+        font-weight: 700;
+        color: #A61C14;
+        background: #FBF1E6;
+      }
+      .s6-source {
+        position: absolute;
+        left: 0;
+        bottom: 14px;
+        font-size: 28px;
+        color: #4A3E36;
+      }
+
+      .s6-closing {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 60px;
+      }
+      .s6-thesis {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 74px;
+        font-weight: 700;
+        line-height: 1.38;
+        color: #161412;
+        max-width: 1520px;
+      }
+      .s6-thesis-accent {
+        color: #A61C14;
+      }
+      .s6-closing-rule {
+        width: 520px;
+        height: 4px;
+        background: #161412;
+        margin: 52px 0 32px 0;
+      }
+      .s6-closing-foot {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #4A3E36;
+      }
+    </style>
+
+    <div class="s6-grain" data-layout-ignore="true"></div>
+    <div id="s6-stage" class="s6-stage">
+      <div class="s6-header">
+        <div class="s6-header-title">救市与反思 · 2008 年后的世界</div>
+        <div class="s6-header-meta">2008.10 — AFTERMATH · TARP &amp; QE</div>
+      </div>
+
+      <div class="s6-body">
+        <div id="s6-bailout" class="s6-bailout" data-beat="tarp-qe-bailout">
+          <div class="s6-kicker">第 06 章 · 史无前例的救市</div>
+          <h1 class="s6-headline">7,000 亿美元救市与零利率大放水</h1>
+
+          <div class="s6-decree-cols">
+            <div class="s6-col">
+              <div class="s6-col-tag">财政部方案 · 2008.10</div>
+              <div class="s6-col-num-green">$7,000亿</div>
+              <div class="s6-col-title">TARP 不良资产救助法案</div>
+              <div class="s6-col-desc">政府注资华尔街大银行兜底。</div>
+              <div id="s6-tarp-stamp" class="s6-stamp">已批准</div>
+            </div>
+
+            <div class="s6-col s6-col-right">
+              <div class="s6-col-tag">美联储工具 · 2008.12</div>
+              <div class="s6-col-num-red">0% + QE</div>
+              <div class="s6-col-title">基准利率归零 · 量化宽松</div>
+              <div class="s6-col-desc">三轮印钞购债重塑全球资产。</div>
+            </div>
+          </div>
+
+          <div class="s6-source">数据来源：U.S. Department of the Treasury · Federal Reserve</div>
+        </div>
+
+        <div id="s6-closing" class="s6-closing" data-beat="closing-thesis" data-hold="true">
+          <div class="s6-thesis">
+            泡沫从不是突然破灭的，<br />
+            它只是把风险藏到了<span class="s6-thesis-accent">看不见</span>的地方。
+          </div>
+          <div class="s6-closing-rule"></div>
+          <div class="s6-closing-foot">2008 美国金融危机始末 · 历史回顾</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (async function () {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+
+        const root = document.querySelector('[data-composition-id="s6-aftermath"]');
+        const stage = root.querySelector("#s6-stage");
+        const bailout = root.querySelector("#s6-bailout");
+        const stamp = root.querySelector("#s6-tarp-stamp");
+        const closing = root.querySelector("#s6-closing");
+
+        gsap.set(stage, { opacity: 1, scale: 1.03, filter: "blur(5px)" });
+        gsap.set(bailout, { opacity: 1, y: 0, filter: "blur(0px)" });
+        gsap.set(stamp, { opacity: 0, scale: 2.1, rotation: -14, transformOrigin: "50% 50%" });
+        gsap.set(closing, { opacity: 0, scale: 0.96, filter: "blur(8px)" });
+
+        const tl = gsap.timeline({ paused: true });
+
+        tl.to(stage, { scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, 0);
+
+        // Stamp slams at local t=0.80s (global 40.80s)
+        tl.to(stamp, { opacity: 1, scale: 1, rotation: -8, duration: 0.22, ease: "back.out(1.6)" }, 0.8);
+
+        // Clear bailout board cleanly at 3.35s so closing thesis holds > 4.4s (>4.2s floor)
+        tl.to(bailout, { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 3.35);
+
+        // Closing thesis arrives at 3.60s and holds dead-still through 8.00s
+        tl.to(closing, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 3.6);
+        tl.to({}, { duration: 0.01 }, 7.99);
+
+        window.__timelines["s6-aftermath"] = tl;
+      })();
+    </script>
+  </div>
+</template>

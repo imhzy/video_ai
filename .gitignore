@@ -11,6 +11,7 @@ references/
 # Node & HyperFrames build/render outputs
 node_modules/
 **/node_modules/
+**/.hyperframes/
 dist/
 out/
 

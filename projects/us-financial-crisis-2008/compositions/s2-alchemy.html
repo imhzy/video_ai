@@ -1,0 +1,283 @@
+<template id="s2-alchemy-template">
+  <div id="root" data-composition-id="s2-alchemy" data-width="1920" data-height="1080">
+    <style>
+      @font-face {
+        font-family: "FZCuHeiSong";
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: block;
+        src: url("assets/fonts/FZCuHeiSong.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "NotoSansSC";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      }
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--color-paper, #F6D8BE);
+        color: var(--color-ink, #161412);
+        font-family: "NotoSansSC", sans-serif;
+      }
+      #root * {
+        box-sizing: border-box;
+      }
+      .s2-grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.55;
+        background:
+          radial-gradient(circle, rgba(22, 20, 18, 0.045) 1px, transparent 1px) 0 0 / 26px 26px;
+      }
+      .s2-stage {
+        position: absolute;
+        inset: 0;
+        padding: 64px 96px;
+      }
+      .s2-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-top: 4px solid #161412;
+        border-bottom: 2px solid #161412;
+        padding: 14px 0 16px 0;
+      }
+      .s2-header-title {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      .s2-header-meta {
+        font-family: "Space Mono", "NotoSansSC", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #4A3E36;
+      }
+      .s2-grid {
+        display: flex;
+        gap: 64px;
+        margin-top: 44px;
+        height: 790px;
+        position: relative;
+      }
+      .s2-left {
+        width: 720px;
+        position: relative;
+      }
+      .s2-kicker {
+        font-size: 30px;
+        font-weight: 700;
+        color: #A61C14;
+        letter-spacing: 0.05em;
+        margin-bottom: 18px;
+      }
+      .s2-beat-panel {
+        position: absolute;
+        left: 0;
+        top: 58px;
+        width: 720px;
+      }
+      .s2-hero-num {
+        font-family: "Oswald", sans-serif;
+        font-variant-numeric: tabular-nums;
+        font-size: 150px;
+        font-weight: 700;
+        line-height: 0.98;
+        color: #A61C14;
+        margin-bottom: 22px;
+        white-space: nowrap;
+      }
+      .s2-hero-num-green {
+        font-size: 128px;
+        color: #154734;
+        white-space: nowrap;
+      }
+      .s2-headline {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 58px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #161412;
+        margin-bottom: 22px;
+      }
+      .s2-subcopy {
+        font-size: 34px;
+        font-weight: 500;
+        line-height: 1.48;
+        color: #3B312A;
+      }
+      .s2-source {
+        position: absolute;
+        left: 0;
+        bottom: 16px;
+        width: 700px;
+        border-top: 1px solid rgba(22, 20, 18, 0.3);
+        padding-top: 12px;
+        font-size: 28px;
+        font-weight: 500;
+        color: #4A3E36;
+      }
+      .s2-right {
+        flex: 1;
+        border-left: 2px solid rgba(22, 20, 18, 0.25);
+        padding-left: 52px;
+        position: relative;
+      }
+    </style>
+
+    <div class="s2-grain" data-layout-ignore="true"></div>
+    <div id="s2-stage" class="s2-stage">
+      <div class="s2-header">
+        <div class="s2-header-title">华尔街炼金术 · 次贷与 CDO 打包</div>
+        <div class="s2-header-meta">2006 · SUBPRIME → AAA</div>
+      </div>
+
+      <div class="s2-grid">
+        <div class="s2-left">
+          <div class="s2-kicker">第 02 章 · 风险被包装成黄金</div>
+
+          <div id="s2-beat1" class="s2-beat-panel" data-beat="subprime-origination">
+            <div id="s2-num-subprime" class="s2-hero-num">$6,000亿</div>
+            <h1 class="s2-headline">银行将房贷放给无力偿还者</h1>
+            <p class="s2-subcopy">零首付照样放贷，次贷规模达六千亿美元。</p>
+          </div>
+
+          <div id="s2-beat2" class="s2-beat-panel" data-beat="cdo-aaa-stamp">
+            <div class="s2-hero-num s2-hero-num-green">~80% AAA</div>
+            <h1 class="s2-headline">坏账打包成 CDO，摇身变成 AAA 资产</h1>
+            <p class="s2-subcopy">高风险房贷切层重组后，近八成获最高评级。</p>
+          </div>
+
+          <div class="s2-source">数据来源：FCIC 2011 美国金融危机调查报告</div>
+        </div>
+
+        <div class="s2-right">
+          <svg width="900" height="760" viewBox="0 0 900 760" fill="none">
+            <g id="s2-slips">
+              <g id="s2-slip1">
+                <rect x="70" y="30" width="215" height="90" fill="#FBF1E6" stroke="#161412" stroke-width="3" />
+                <text x="177" y="86" text-anchor="middle" fill="#A61C14" font-family="NotoSansSC" font-size="30" font-weight="700">无固定收入</text>
+              </g>
+              <g id="s2-slip2">
+                <rect x="342" y="16" width="215" height="90" fill="#FBF1E6" stroke="#161412" stroke-width="3" />
+                <text x="450" y="72" text-anchor="middle" fill="#A61C14" font-family="NotoSansSC" font-size="30" font-weight="700">零首付贷款</text>
+              </g>
+              <g id="s2-slip3">
+                <rect x="615" y="30" width="215" height="90" fill="#FBF1E6" stroke="#161412" stroke-width="3" />
+                <text x="722" y="86" text-anchor="middle" fill="#A61C14" font-family="NotoSansSC" font-size="30" font-weight="700">低信用评分</text>
+              </g>
+            </g>
+
+            <g id="s2-hopper">
+              <polygon points="140,165 760,165 560,290 340,290" fill="#3B312A" stroke="#161412" stroke-width="4" />
+              <rect x="340" y="290" width="220" height="44" fill="#161412" />
+              <text x="450" y="236" text-anchor="middle" fill="#F5ECE2" font-family="NotoSansSC" font-size="32" font-weight="700">华尔街 CDO 证券化打包机</text>
+            </g>
+
+            <g id="s2-tower">
+              <g id="s2-tier-equity">
+                <rect x="190" y="610" width="520" height="106" fill="#A61C14" stroke="#161412" stroke-width="4" />
+                <text x="450" y="674" text-anchor="middle" fill="#F5ECE2" font-family="NotoSansSC" font-size="32" font-weight="700">次级劣后级 · 最先承担违约</text>
+              </g>
+              <g id="s2-tier-mezz">
+                <rect x="190" y="492" width="520" height="114" fill="#8C4E0E" stroke="#161412" stroke-width="4" />
+                <text x="450" y="560" text-anchor="middle" fill="#F5ECE2" font-family="NotoSansSC" font-size="32" font-weight="700">夹层级 · 中等风险债券</text>
+              </g>
+              <g id="s2-tier-senior">
+                <rect x="190" y="366" width="520" height="122" fill="#154734" stroke="#161412" stroke-width="4" />
+                <text x="360" y="438" text-anchor="middle" fill="#F5ECE2" font-family="NotoSansSC" font-size="34" font-weight="700">优先级债券 (~80%)</text>
+              </g>
+            </g>
+
+            <g id="s2-aaa-stamp">
+              <rect x="520" y="378" width="176" height="96" rx="8" fill="#FBF1E6" stroke="#154734" stroke-width="6" />
+              <rect x="530" y="388" width="156" height="76" rx="4" fill="none" stroke="#154734" stroke-width="2.5" />
+              <text x="608" y="444" text-anchor="middle" fill="#154734" font-family="Oswald" font-size="56" font-weight="700" letter-spacing="4">AAA</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (async function () {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+
+        const root = document.querySelector('[data-composition-id="s2-alchemy"]');
+        const stage = root.querySelector("#s2-stage");
+        const beat1 = root.querySelector("#s2-beat1");
+        const beat2 = root.querySelector("#s2-beat2");
+        const numSub = root.querySelector("#s2-num-subprime");
+        const slip1 = root.querySelector("#s2-slip1");
+        const slip2 = root.querySelector("#s2-slip2");
+        const slip3 = root.querySelector("#s2-slip3");
+        const tierEq = root.querySelector("#s2-tier-equity");
+        const tierMezz = root.querySelector("#s2-tier-mezz");
+        const tierSen = root.querySelector("#s2-tier-senior");
+        const stamp = root.querySelector("#s2-aaa-stamp");
+
+        // Enter immediately at full opacity with crisp horizontal landing (eliminates blank seam frame)
+        gsap.set(stage, { x: 110, opacity: 1, filter: "blur(6px)", scale: 1 });
+        gsap.set(beat1, { opacity: 1, x: 0, filter: "blur(0px)" });
+        gsap.set(beat2, { opacity: 0, x: 60, filter: "blur(8px)" });
+        gsap.set([slip1, slip2, slip3], { y: -30, opacity: 0 });
+        gsap.set([tierEq, tierMezz, tierSen], { opacity: 0, scaleY: 0.15, transformOrigin: "50% 100%" });
+        gsap.set(stamp, { opacity: 0, scale: 2.2, rotation: -12, transformOrigin: "50% 50%" });
+
+        const counter = { val: 0 };
+        const tl = gsap.timeline({ paused: true });
+
+        tl.to(stage, { x: 0, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, 0);
+
+        // Beat 1 (0.1 -> 3.3s)
+        tl.to(
+          counter,
+          {
+            val: 6000,
+            duration: 1.25,
+            ease: "power2.out",
+            onUpdate: () => {
+              numSub.textContent = "$" + Math.round(counter.val).toLocaleString("en-US") + "亿";
+            },
+          },
+          0.25
+        );
+        tl.to(slip1, { y: 0, opacity: 1, duration: 0.32, ease: "expo.out" }, 0.35);
+        tl.to(slip2, { y: 0, opacity: 1, duration: 0.32, ease: "expo.out" }, 0.5);
+        tl.to(slip3, { y: 0, opacity: 1, duration: 0.32, ease: "expo.out" }, 0.65);
+
+        tl.to(slip1, { x: 180, y: 150, scale: 0.65, opacity: 0, duration: 0.5, ease: "power3.in" }, 1.65);
+        tl.to(slip2, { x: 0, y: 165, scale: 0.65, opacity: 0, duration: 0.5, ease: "power3.in" }, 1.8);
+        tl.to(slip3, { x: -180, y: 150, scale: 0.65, opacity: 0, duration: 0.5, ease: "power3.in" }, 1.95);
+
+        // Beat 1 -> Beat 2 (3.25 -> 3.7s) gives Beat 2 4.3s window
+        tl.to(beat1, { opacity: 0, x: -70, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 3.25);
+        tl.to(beat2, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 3.5);
+
+        // 3-tier tower stacks up cleanly before t=4.2s, AAA stamp slams at local 4.65s (global 12.65s)
+        tl.to(tierEq, { opacity: 1, scaleY: 1, duration: 0.38, ease: "expo.out" }, 3.5);
+        tl.to(tierMezz, { opacity: 1, scaleY: 1, duration: 0.38, ease: "expo.out" }, 3.76);
+        tl.to(tierSen, { opacity: 1, scaleY: 1, duration: 0.4, ease: "expo.out" }, 4.02);
+
+        tl.to(stamp, { opacity: 1, scale: 1, rotation: -6, duration: 0.22, ease: "back.out(1.6)" }, 4.65);
+        tl.to("#s2-tower", { y: 8, duration: 0.07, ease: "power2.out" }, 4.68);
+        tl.to("#s2-tower", { y: 0, duration: 0.18, ease: "power2.out" }, 4.75);
+
+        // Outgoing zoom-push into Scene 3
+        tl.to(stage, { scale: 1.05, opacity: 0.15, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 7.78);
+        tl.to({}, { duration: 0.01 }, 7.99);
+
+        window.__timelines["s2-alchemy"] = tl;
+      })();
+    </script>
+  </div>
+</template>

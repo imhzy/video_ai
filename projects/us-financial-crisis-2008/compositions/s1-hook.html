@@ -1,0 +1,349 @@
+<template id="s1-hook-template">
+  <div id="root" data-composition-id="s1-hook" data-width="1920" data-height="1080">
+    <style>
+      @font-face {
+        font-family: "FZCuHeiSong";
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: block;
+        src: url("assets/fonts/FZCuHeiSong.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "NotoSansSC";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      }
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--color-paper, #F6D8BE);
+        color: var(--color-ink, #161412);
+        font-family: "NotoSansSC", sans-serif;
+      }
+      #root * {
+        box-sizing: border-box;
+      }
+      .s1-grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.55;
+        background:
+          radial-gradient(circle, rgba(22, 20, 18, 0.045) 1px, transparent 1px) 0 0 / 26px 26px,
+          radial-gradient(circle, rgba(166, 28, 20, 0.025) 1px, transparent 1px) 13px 13px / 26px 26px;
+      }
+      .s1-stage {
+        position: absolute;
+        inset: 0;
+        padding: 64px 96px;
+      }
+      .s1-masthead {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-top: 4px solid #161412;
+        border-bottom: 2px solid #161412;
+        padding: 14px 0 16px 0;
+      }
+      .s1-masthead-title {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #161412;
+      }
+      .s1-masthead-meta {
+        font-family: "Space Mono", "NotoSansSC", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #4A3E36;
+        letter-spacing: 0.04em;
+      }
+      .s1-columns {
+        position: relative;
+        display: flex;
+        gap: 64px;
+        margin-top: 44px;
+        height: 790px;
+      }
+      .s1-left {
+        width: 700px;
+        position: relative;
+      }
+      .s1-kicker {
+        font-family: "NotoSansSC", sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #A61C14;
+        letter-spacing: 0.06em;
+        margin-bottom: 18px;
+      }
+      .s1-beat-panel {
+        position: absolute;
+        left: 0;
+        top: 56px;
+        width: 700px;
+      }
+      .s1-hero-num {
+        font-family: "Oswald", sans-serif;
+        font-variant-numeric: tabular-nums;
+        font-size: 164px;
+        font-weight: 700;
+        line-height: 0.96;
+        letter-spacing: -0.02em;
+        color: #154734;
+        margin-bottom: 22px;
+      }
+      .s1-hero-num-red {
+        color: #A61C14;
+      }
+      .s1-headline {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 58px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #161412;
+        margin-bottom: 22px;
+      }
+      .s1-subcopy {
+        font-family: "NotoSansSC", sans-serif;
+        font-size: 34px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: #3B312A;
+      }
+      .s1-source {
+        position: absolute;
+        left: 0;
+        bottom: 16px;
+        font-family: "NotoSansSC", sans-serif;
+        font-size: 28px;
+        font-weight: 500;
+        color: #4A3E36;
+        border-top: 1px solid rgba(22, 20, 18, 0.3);
+        padding-top: 12px;
+        width: 680px;
+      }
+      .s1-right {
+        flex: 1;
+        position: relative;
+        border-left: 2px solid rgba(22, 20, 18, 0.25);
+        padding-left: 56px;
+      }
+      .s1-diagram-wrap {
+        position: relative;
+        width: 900px;
+        height: 760px;
+      }
+    </style>
+
+    <div class="s1-grain" data-layout-ignore="true"></div>
+    <div id="s1-stage" class="s1-stage">
+      <div id="s1-masthead" class="s1-masthead">
+        <div class="s1-masthead-title">《2008 美国金融危机》· 泡沫起点</div>
+        <div class="s1-masthead-meta">2001 — 2006 · FED &amp; HOUSING</div>
+      </div>
+
+      <div class="s1-columns">
+        <div class="s1-left">
+          <div id="s1-kicker" class="s1-kicker">第 01 章 · 廉价资金时代</div>
+
+          <div id="s1-beat1" class="s1-beat-panel" data-beat="fed-rate-cut">
+            <div id="s1-rate-num" class="s1-hero-num">6.50%</div>
+            <h1 id="s1-h1" class="s1-headline">美联储将利率压至 1.0%</h1>
+            <p id="s1-p1" class="s1-subcopy">2003 年利率跌至谷底，借钱成本近乎为零。</p>
+          </div>
+
+          <div id="s1-beat2" class="s1-beat-panel" data-beat="housing-surge">
+            <div id="s1-house-num" class="s1-hero-num s1-hero-num-red">+84%</div>
+            <h1 id="s1-h2" class="s1-headline">美国房价六年涨 84%</h1>
+            <p id="s1-p2" class="s1-subcopy">低息资金狂涌入楼市，人人都信房价永不跌。</p>
+          </div>
+
+          <div id="s1-source" class="s1-source">数据来源：Federal Reserve · Case-Shiller 房价指数</div>
+        </div>
+
+        <div class="s1-right">
+          <div class="s1-diagram-wrap">
+            <svg width="900" height="760" viewBox="0 0 900 760" fill="none">
+              <g data-layout-ignore="true" opacity="0.22">
+                <line x1="20" y1="120" x2="880" y2="120" stroke="#161412" stroke-width="1.5" />
+                <line x1="20" y1="260" x2="880" y2="260" stroke="#161412" stroke-width="1.5" />
+                <line x1="20" y1="400" x2="880" y2="400" stroke="#161412" stroke-width="1.5" />
+                <line x1="20" y1="540" x2="880" y2="540" stroke="#161412" stroke-width="1.5" />
+                <line x1="20" y1="670" x2="880" y2="670" stroke="#161412" stroke-width="2.5" />
+              </g>
+
+              <!-- Phase 1: Fed Rate Descent (labels cleanly inside bars, arrow above bar tops) -->
+              <g id="s1-rate-stage">
+                <rect x="40" y="60" width="820" height="580" fill="#FBF1E6" stroke="#161412" stroke-width="3" />
+                <text x="80" y="128" fill="#161412" font-family="NotoSansSC" font-size="32" font-weight="700">
+                  联邦基金目标利率 (2000 — 2003)
+                </text>
+
+                <rect x="110" y="210" width="130" height="390" fill="#4A3E36" />
+                <text x="175" y="266" text-anchor="middle" fill="#FBF1E6" font-family="Oswald" font-size="34" font-weight="700">6.50%</text>
+                <text x="175" y="628" text-anchor="middle" fill="#161412" font-family="Space Mono" font-size="28" font-weight="700">2000</text>
+
+                <rect x="295" y="345" width="130" height="255" fill="#6B5A4E" />
+                <text x="360" y="400" text-anchor="middle" fill="#FBF1E6" font-family="Oswald" font-size="34" font-weight="700">3.50%</text>
+                <text x="360" y="628" text-anchor="middle" fill="#161412" font-family="Space Mono" font-size="28" font-weight="700">2001</text>
+
+                <rect x="480" y="455" width="130" height="145" fill="#1E5F47" />
+                <text x="545" y="510" text-anchor="middle" fill="#FBF1E6" font-family="Oswald" font-size="34" font-weight="700">1.75%</text>
+                <text x="545" y="628" text-anchor="middle" fill="#161412" font-family="Space Mono" font-size="28" font-weight="700">2002</text>
+
+                <rect id="s1-bar-low" x="665" y="512" width="130" height="88" fill="#154734" stroke="#161412" stroke-width="3" />
+                <text x="730" y="570" text-anchor="middle" fill="#FBF1E6" font-family="Oswald" font-size="36" font-weight="700">1.00%</text>
+                <text x="730" y="628" text-anchor="middle" fill="#154734" font-family="Space Mono" font-size="28" font-weight="700">2003</text>
+
+                <!-- Arrow sweeps cleanly above bar tops without touching any bar label -->
+                <path id="s1-rate-arrow" d="M 185 186 C 360 285, 540 390, 730 478" stroke="#A61C14" stroke-width="6" stroke-dasharray="14 10" fill="none" />
+              </g>
+
+              <!-- Phase 2: Case-Shiller Home Price Surge -->
+              <g id="s1-house-stage">
+                <rect x="40" y="60" width="820" height="580" fill="#FBF1E6" stroke="#161412" stroke-width="3" />
+                <text x="80" y="128" fill="#161412" font-family="NotoSansSC" font-size="32" font-weight="700">
+                  Case-Shiller 全美房价指数 (2000 = 100)
+                </text>
+
+                <path
+                  id="s1-cs-area"
+                  d="M 110 560 L 235 510 L 360 445 L 485 370 L 610 275 L 745 195 L 745 585 L 110 585 Z"
+                  fill="rgba(166, 28, 20, 0.16)"
+                />
+                <path
+                  id="s1-cs-line"
+                  d="M 110 560 L 235 510 L 360 445 L 485 370 L 610 275 L 745 195"
+                  stroke="#A61C14"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+
+                <circle cx="110" cy="560" r="10" fill="#161412" />
+                <text x="110" y="625" text-anchor="middle" fill="#161412" font-family="Space Mono" font-size="28" font-weight="700">2000 (100)</text>
+
+                <circle id="s1-cs-peak-dot" cx="745" cy="195" r="13" fill="#A61C14" stroke="#FBF1E6" stroke-width="4" />
+                <text x="745" y="625" text-anchor="middle" fill="#A61C14" font-family="Space Mono" font-size="28" font-weight="700">2006 (184.6)</text>
+
+                <g id="s1-house-icon">
+                  <polygon points="0,-105 95,-35 -95,-35" fill="#154734" stroke="#161412" stroke-width="4" />
+                  <rect x="-74" y="-35" width="148" height="92" fill="#F6D8BE" stroke="#161412" stroke-width="4" />
+                  <rect x="-20" y="8" width="40" height="49" fill="#A61C14" stroke="#161412" stroke-width="3" />
+                  <rect x="-56" y="-12" width="26" height="26" fill="#FBF1E6" stroke="#161412" stroke-width="3" />
+                  <rect x="30" y="-12" width="26" height="26" fill="#FBF1E6" stroke="#161412" stroke-width="3" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (async function () {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+
+        const root = document.querySelector('[data-composition-id="s1-hook"]');
+        const beat1 = root.querySelector("#s1-beat1");
+        const beat2 = root.querySelector("#s1-beat2");
+        const rateNum = root.querySelector("#s1-rate-num");
+        const houseNum = root.querySelector("#s1-house-num");
+        const rateStage = root.querySelector("#s1-rate-stage");
+        const houseStage = root.querySelector("#s1-house-stage");
+        const rateArrow = root.querySelector("#s1-rate-arrow");
+        const csLine = root.querySelector("#s1-cs-line");
+        const csArea = root.querySelector("#s1-cs-area");
+        const houseIcon = root.querySelector("#s1-house-icon");
+        const stage = root.querySelector("#s1-stage");
+
+        const csLen = csLine.getTotalLength();
+        const rateArrowLen = rateArrow.getTotalLength();
+
+        gsap.set(beat1, { opacity: 1, x: 0, filter: "blur(0px)" });
+        gsap.set(beat2, { opacity: 0, x: 60, filter: "blur(8px)" });
+        gsap.set(rateStage, { opacity: 1, x: 0 });
+        gsap.set(houseStage, { opacity: 0, x: 60 });
+        gsap.set(rateArrow, { strokeDasharray: rateArrowLen, strokeDashoffset: rateArrowLen });
+        gsap.set(csLine, { strokeDasharray: csLen, strokeDashoffset: csLen });
+        gsap.set(csArea, { opacity: 0 });
+        gsap.set(houseIcon, { x: 240, y: 440, scale: 0.72 });
+        gsap.set(stage, { x: 0, opacity: 1, filter: "blur(0px)" });
+
+        const state = { rate: 6.5, surge: 0 };
+        const tl = gsap.timeline({ paused: true });
+
+        // Beat 1 (0.0 -> 3.25s)
+        tl.to(
+          state,
+          {
+            rate: 1.0,
+            duration: 1.35,
+            ease: "power2.out",
+            onUpdate: () => {
+              rateNum.textContent = state.rate.toFixed(2) + "%";
+            },
+          },
+          0.25
+        );
+        tl.to(rateArrow, { strokeDashoffset: 0, duration: 1.15, ease: "expo.out" }, 0.3);
+        tl.fromTo(
+          "#s1-bar-low",
+          { scaleY: 0.25, transformOrigin: "50% 100%" },
+          { scaleY: 1, duration: 0.5, ease: "back.out(1.5)" },
+          1.0
+        );
+
+        // Beat 1 -> Beat 2 transition (3.15 -> 3.65s) gives Beat 2 > 4.3s read window
+        tl.to(beat1, { opacity: 0, x: -70, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 3.15);
+        tl.to(rateStage, { opacity: 0, x: -50, duration: 0.25, ease: "power3.in" }, 3.15);
+
+        tl.fromTo(
+          beat2,
+          { opacity: 0, x: 70, filter: "blur(8px)" },
+          { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.42, ease: "expo.out" },
+          3.4
+        );
+        tl.fromTo(
+          houseStage,
+          { opacity: 0, x: 60 },
+          { opacity: 1, x: 0, duration: 0.42, ease: "expo.out" },
+          3.4
+        );
+
+        // Beat 2 (3.5 -> 7.7s): Case-Shiller curve climbs +84%
+        tl.to(csLine, { strokeDashoffset: 0, duration: 1.4, ease: "power2.out" }, 3.55);
+        tl.to(csArea, { opacity: 1, duration: 0.9, ease: "power2.out" }, 4.0);
+        tl.to(houseIcon, { x: 650, y: 245, scale: 1.0, duration: 1.4, ease: "power2.out" }, 3.55);
+        tl.to(
+          state,
+          {
+            surge: 84,
+            duration: 1.35,
+            ease: "power2.out",
+            onUpdate: () => {
+              houseNum.textContent = "+" + Math.round(state.surge) + "%";
+            },
+          },
+          3.55
+        );
+
+        // Whip exit right into Scene 2 at seam 8.0s (no empty pause)
+        tl.to(stage, { x: -160, opacity: 0.15, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 7.78);
+        tl.to({}, { duration: 0.01 }, 7.99);
+
+        window.__timelines["s1-hook"] = tl;
+      })();
+    </script>
+  </div>
+</template>

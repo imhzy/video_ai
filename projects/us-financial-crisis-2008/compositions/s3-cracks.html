@@ -1,0 +1,321 @@
+<template id="s3-cracks-template">
+  <div id="root" data-composition-id="s3-cracks" data-width="1920" data-height="1080">
+    <style>
+      @font-face {
+        font-family: "FZCuHeiSong";
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: block;
+        src: url("assets/fonts/FZCuHeiSong.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "NotoSansSC";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      }
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--color-paper, #F6D8BE);
+        color: var(--color-ink, #161412);
+        font-family: "NotoSansSC", sans-serif;
+      }
+      #root * {
+        box-sizing: border-box;
+      }
+      .s3-flood {
+        position: absolute;
+        inset: 0;
+        background: #141210;
+        pointer-events: none;
+        z-index: 20;
+      }
+      .s3-stage {
+        position: relative;
+        z-index: 2;
+        width: 1920px;
+        height: 1080px;
+        padding: 64px 96px;
+      }
+      .s3-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-top: 4px solid #161412;
+        border-bottom: 2px solid #161412;
+        padding: 14px 0 16px 0;
+      }
+      .s3-header-title {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      .s3-header-meta {
+        font-family: "Space Mono", "NotoSansSC", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #4A3E36;
+      }
+      .s3-grid {
+        display: flex;
+        gap: 64px;
+        margin-top: 40px;
+        height: 800px;
+      }
+      .s3-left {
+        width: 720px;
+        position: relative;
+      }
+      .s3-kicker {
+        font-size: 30px;
+        font-weight: 700;
+        color: #A61C14;
+        letter-spacing: 0.05em;
+        margin-bottom: 12px;
+      }
+      .s3-beat-panel {
+        position: absolute;
+        left: 0;
+        top: 50px;
+        width: 720px;
+      }
+      .s3-hero-num {
+        font-family: "Oswald", sans-serif;
+        font-variant-numeric: tabular-nums;
+        font-size: 122px;
+        font-weight: 700;
+        line-height: 0.98;
+        color: #A61C14;
+        margin-bottom: 16px;
+        white-space: nowrap;
+      }
+      .s3-headline {
+        font-family: "FZCuHeiSong", serif;
+        font-size: 54px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #161412;
+        margin-bottom: 16px;
+      }
+      .s3-subcopy {
+        font-size: 32px;
+        font-weight: 500;
+        line-height: 1.44;
+        color: #3B312A;
+      }
+      .s3-staircase-box {
+        position: absolute;
+        left: 0;
+        bottom: 68px;
+        width: 700px;
+        height: 204px;
+        background: #FBF1E6;
+        border: 2.5px solid #161412;
+        padding: 14px 22px;
+      }
+      .s3-source {
+        position: absolute;
+        left: 0;
+        bottom: 10px;
+        width: 700px;
+        border-top: 1px solid rgba(22, 20, 18, 0.3);
+        padding-top: 10px;
+        font-size: 28px;
+        font-weight: 500;
+        color: #4A3E36;
+      }
+      .s3-right {
+        flex: 1;
+        border-left: 2px solid rgba(22, 20, 18, 0.25);
+        padding-left: 52px;
+      }
+    </style>
+
+    <div id="s3-stage" class="s3-stage">
+      <div class="s3-header">
+        <div class="s3-header-title">泡沫刺破 · 连环加息引爆断供</div>
+        <div class="s3-header-meta">2004 — 2007 · 17 RATE HIKES</div>
+      </div>
+
+      <div class="s3-grid">
+        <div class="s3-left">
+          <div class="s3-kicker">第 03 章 · 裂缝向上蔓延</div>
+
+          <div id="s3-beat1" class="s3-beat-panel" data-beat="rate-hike-cracks">
+            <div id="s3-rate-val" class="s3-hero-num">1.00%</div>
+            <h1 class="s3-headline">连续 17 次加息，断供潮爆发</h1>
+            <p class="s3-subcopy">利率飙至 5.25%，月供暴涨引爆违约。</p>
+          </div>
+
+          <div id="s3-beat2" class="s3-beat-panel" data-beat="aaa-shatter">
+            <div class="s3-hero-num">AAA 碎裂</div>
+            <h1 class="s3-headline">违约穿透全链条，神话碎裂</h1>
+            <p class="s3-subcopy">次级底座坍塌，击穿优先级债券。</p>
+          </div>
+
+          <div class="s3-staircase-box">
+            <svg width="650" height="170" viewBox="0 0 650 170" fill="none">
+              <text x="0" y="26" fill="#161412" font-family="NotoSansSC" font-size="28" font-weight="700">美联储连续 17 次加息阶梯 (1.0% → 5.25%)</text>
+              <g id="s3-steps"></g>
+              <text x="0" y="164" fill="#4A3E36" font-family="Space Mono" font-size="28" font-weight="700">2004.06</text>
+              <text x="515" y="164" fill="#A61C14" font-family="Space Mono" font-size="28" font-weight="700">2006.06</text>
+            </svg>
+          </div>
+
+          <div class="s3-source">数据来源：Federal Reserve 目标利率历史</div>
+        </div>
+
+        <div class="s3-right">
+          <svg width="900" height="760" viewBox="0 0 900 760" fill="none">
+            <text x="150" y="72" fill="#161412" font-family="NotoSansSC" font-size="32" font-weight="700">CDO 债券结构连锁断裂过程</text>
+
+            <g id="s3-tower">
+              <rect x="150" y="540" width="600" height="145" fill="#A61C14" stroke="#161412" stroke-width="4" />
+              <text x="450" y="625" text-anchor="middle" fill="#F5ECE2" font-family="NotoSansSC" font-size="34" font-weight="700">次级房贷底座 · 大规模违约</text>
+
+              <rect x="150" y="384" width="600" height="148" fill="#8C4E0E" stroke="#161412" stroke-width="4" />
+              <text x="450" y="470" text-anchor="middle" fill="#F5ECE2" font-family="NotoSansSC" font-size="34" font-weight="700">夹层级债券 · 违约穿孔</text>
+
+              <rect x="150" y="216" width="600" height="160" fill="#154734" stroke="#161412" stroke-width="4" />
+              <text x="345" y="308" text-anchor="middle" fill="#F5ECE2" font-family="NotoSansSC" font-size="34" font-weight="700">优先级债券</text>
+            </g>
+
+            <g id="s3-aaa-left">
+              <path d="M 520 246 L 615 246 L 605 296 L 620 346 L 520 346 Z" fill="#FBF1E6" stroke="#154734" stroke-width="5" />
+              <text x="564" y="314" text-anchor="middle" fill="#154734" font-family="Oswald" font-size="52" font-weight="700">AA</text>
+            </g>
+            <g id="s3-aaa-right">
+              <path d="M 615 246 L 712 246 L 712 346 L 620 346 L 605 296 Z" fill="#FBF1E6" stroke="#A61C14" stroke-width="5" />
+              <text x="664" y="314" text-anchor="middle" fill="#A61C14" font-family="Oswald" font-size="52" font-weight="700">A</text>
+            </g>
+
+            <path
+              id="s3-crack-bottom"
+              d="M 290 685 L 345 620 L 315 585 L 410 540 M 595 685 L 550 615 L 610 578 L 535 540"
+              stroke="#FBF1E6"
+              stroke-width="8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <path
+              id="s3-crack-up"
+              d="M 410 540 L 470 475 L 430 430 L 520 384 L 590 346 L 615 246 L 602 216"
+              stroke="#FF5247"
+              stroke-width="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <path
+              id="s3-crack-branch"
+              d="M 520 384 L 415 335 L 360 282 L 265 250"
+              stroke="#FBF1E6"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="s3-flood" class="s3-flood" data-layout-ignore="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (async function () {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+
+        const root = document.querySelector('[data-composition-id="s3-cracks"]');
+        const stage = root.querySelector("#s3-stage");
+        const beat1 = root.querySelector("#s3-beat1");
+        const beat2 = root.querySelector("#s3-beat2");
+        const rateVal = root.querySelector("#s3-rate-val");
+        const stepsGroup = root.querySelector("#s3-steps");
+        const crackBot = root.querySelector("#s3-crack-bottom");
+        const crackUp = root.querySelector("#s3-crack-up");
+        const crackBranch = root.querySelector("#s3-crack-branch");
+        const aaaLeft = root.querySelector("#s3-aaa-left");
+        const aaaRight = root.querySelector("#s3-aaa-right");
+        const flood = root.querySelector("#s3-flood");
+
+        const bars = [];
+        for (let i = 0; i < 17; i++) {
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          const h = 22 + i * 4.2;
+          rect.setAttribute("x", String(i * 38));
+          rect.setAttribute("y", String(132 - h));
+          rect.setAttribute("width", "30");
+          rect.setAttribute("height", String(h));
+          rect.setAttribute("fill", i < 6 ? "#4A3E36" : i < 12 ? "#8C4E0E" : "#A61C14");
+          stepsGroup.appendChild(rect);
+          bars.push(rect);
+        }
+
+        const lenBot = crackBot.getTotalLength();
+        const lenUp = crackUp.getTotalLength();
+        const lenBranch = crackBranch.getTotalLength();
+
+        gsap.set(stage, { scale: 0.96, opacity: 1, filter: "blur(0px)" });
+        gsap.set(beat1, { opacity: 1, x: 0, filter: "blur(0px)" });
+        gsap.set(beat2, { opacity: 0, x: 60, filter: "blur(8px)" });
+        gsap.set(bars, { opacity: 0.18 });
+        gsap.set(crackBot, { strokeDasharray: lenBot, strokeDashoffset: lenBot });
+        gsap.set(crackUp, { strokeDasharray: lenUp, strokeDashoffset: lenUp });
+        gsap.set(crackBranch, { strokeDasharray: lenBranch, strokeDashoffset: lenBranch });
+        gsap.set([aaaLeft, aaaRight], { x: 0, y: 0, rotation: 0, transformOrigin: "50% 50%" });
+        gsap.set(flood, { opacity: 0 });
+
+        const state = { rate: 1.0 };
+        const tl = gsap.timeline({ paused: true });
+
+        tl.to(stage, { scale: 1, duration: 0.34, ease: "expo.out" }, 0);
+
+        // Beat 1 (0.2 -> 3.4s)
+        tl.to(
+          state,
+          {
+            rate: 5.25,
+            duration: 1.9,
+            ease: "none",
+            onUpdate: () => {
+              rateVal.textContent = state.rate.toFixed(2) + "%";
+            },
+          },
+          0.3
+        );
+        bars.forEach((b, idx) => {
+          tl.to(b, { opacity: 1, duration: 0.11, ease: "power2.out" }, 0.3 + idx * 0.11);
+        });
+        tl.to(crackBot, { strokeDashoffset: 0, duration: 0.75, ease: "power2.out" }, 2.15);
+
+        // Beat 1 -> Beat 2 (3.35 -> 3.85s)
+        tl.to(beat1, { opacity: 0, x: -70, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 3.35);
+        tl.to(beat2, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 3.6);
+
+        // Beat 2: Fracture splits AAA stamp at local 4.40s + secondary senior crack spreads 5.3 -> 6.0s
+        tl.to(crackUp, { strokeDashoffset: 0, duration: 0.75, ease: "power3.in" }, 3.8);
+        tl.to(aaaLeft, { x: -16, y: 10, rotation: -12, duration: 0.35, ease: "back.out(1.4)" }, 4.4);
+        tl.to(aaaRight, { x: 22, y: 18, rotation: 18, duration: 0.35, ease: "back.out(1.4)" }, 4.4);
+        tl.to("#s3-tower", { x: -6, duration: 0.06 }, 4.4);
+        tl.to("#s3-tower", { x: 6, duration: 0.06 }, 4.46);
+        tl.to("#s3-tower", { x: 0, duration: 0.12 }, 4.52);
+        tl.to(crackBranch, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 5.3);
+
+        // Colour flood into Scene 4 Dark Ledger (#141210)
+        tl.to(flood, { opacity: 1, duration: 0.28, ease: "power2.inOut" }, 7.72);
+        tl.to({}, { duration: 0.01 }, 7.99);
+
+        window.__timelines["s3-cracks"] = tl;
+      })();
+    </script>
+  </div>
+</template>

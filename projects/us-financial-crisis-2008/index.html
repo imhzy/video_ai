@@ -1,0 +1,329 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"color-paper","type":"color","label":"Broadsheet Paper","default":"#F6D8BE"},
+    {"id":"color-ink","type":"color","label":"Broadsheet Ink","default":"#161412"},
+    {"id":"color-accent","type":"color","label":"Crisis Vermilion","default":"#A61C14"},
+    {"id":"color-green","type":"color","label":"Dollar / AAA Green","default":"#154734"},
+    {"id":"color-dark","type":"color","label":"Ledger Dark Ground","default":"#141210"},
+    {"id":"color-dark-ink","type":"color","label":"Ledger Cream Ink","default":"#F5ECE2"},
+    {"id":"color-dark-accent","type":"color","label":"Ledger Vermilion","default":"#FF5247"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>2008 美国金融危机的始末</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "FZCuHeiSong";
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: block;
+        src: url("assets/fonts/FZCuHeiSong.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "NotoSansSC";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-paper, #F6D8BE);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-paper, #F6D8BE);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+      }
+      #s1-hook { z-index: 1; }
+      #s2-alchemy { z-index: 2; }
+      #s3-cracks { z-index: 3; }
+      #s4-lehman { z-index: 4; }
+      #s5-crash { z-index: 5; }
+      #s6-aftermath { z-index: 6; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="48"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="s1-hook"
+        class="clip scene-host"
+        data-composition-id="s1-hook"
+        data-composition-src="compositions/s1-hook.html"
+        data-start="0"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s2-alchemy"
+        class="clip scene-host"
+        data-composition-id="s2-alchemy"
+        data-composition-src="compositions/s2-alchemy.html"
+        data-start="8"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s3-cracks"
+        class="clip scene-host"
+        data-composition-id="s3-cracks"
+        data-composition-src="compositions/s3-cracks.html"
+        data-start="16"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s4-lehman"
+        class="clip scene-host"
+        data-composition-id="s4-lehman"
+        data-composition-src="compositions/s4-lehman.html"
+        data-start="24"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s5-crash"
+        class="clip scene-host"
+        data-composition-id="s5-crash"
+        data-composition-src="compositions/s5-crash.html"
+        data-start="32"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="s6-aftermath"
+        class="clip scene-host"
+        data-composition-id="s6-aftermath"
+        data-composition-src="compositions/s6-aftermath.html"
+        data-start="40"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Track 2: BGM Bed (Foreboding Interlude CC0, natural climax at ~24.8s aligns with Lehman crash) -->
+      <audio
+        id="bgm-suspense"
+        class="clip"
+        src="assets/audio/fs_424272_Foreboding-Interlude.mp3"
+        data-start="0"
+        data-duration="42.5"
+        data-media-start="0.1"
+        data-volume="0.34"
+        data-fade-in="0.5"
+        data-fade-out="2.5"
+        data-track-index="2"
+      ></audio>
+
+      <!-- Track 3: Non-overlapping SFX synced to visual actions -->
+      <audio
+        id="sfx-s1-tick"
+        class="clip"
+        src="assets/audio/fs_160678_typewriter-wav.mp3"
+        data-start="0.50"
+        data-duration="0.11"
+        data-media-start="0"
+        data-volume="0.75"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-s1-page"
+        class="clip"
+        src="assets/audio/fs_484920_Page-Slides-1.mp3"
+        data-start="3.20"
+        data-duration="1.15"
+        data-media-start="3.45"
+        data-volume="0.78"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-cut-1"
+        class="clip"
+        src="assets/audio/fs_683101_quick-woosh.mp3"
+        data-start="7.80"
+        data-duration="0.22"
+        data-media-start="0.16"
+        data-volume="0.80"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-s2-calc"
+        class="clip"
+        src="assets/audio/fs_348240_CASHIER-REGISTER-KEYBOARD-BEEP-CALC-wav.mp3"
+        data-start="8.55"
+        data-duration="1.75"
+        data-media-start="0.03"
+        data-volume="0.68"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-s2-stamp"
+        class="clip"
+        src="assets/audio/fs_470710_traditional-stamp-wav.mp3"
+        data-start="12.61"
+        data-duration="0.58"
+        data-media-start="0.49"
+        data-volume="0.85"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-cut-2"
+        class="clip"
+        src="assets/audio/fs_648729_Cinematic-Woosh-SFX-010-wav.mp3"
+        data-start="15.78"
+        data-duration="0.85"
+        data-media-start="0.42"
+        data-volume="0.65"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-s3-tick1"
+        class="clip"
+        src="assets/audio/fs_160678_typewriter-wav.mp3"
+        data-start="17.20"
+        data-duration="0.11"
+        data-media-start="0"
+        data-volume="0.72"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-s3-tick2"
+        class="clip"
+        src="assets/audio/fs_160678_typewriter-wav.mp3"
+        data-start="18.40"
+        data-duration="0.11"
+        data-media-start="0"
+        data-volume="0.75"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-s3-crack"
+        class="clip"
+        src="assets/audio/fs_470710_traditional-stamp-wav.mp3"
+        data-start="20.55"
+        data-duration="0.55"
+        data-media-start="0.49"
+        data-volume="0.78"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-cut-3"
+        class="clip"
+        src="assets/audio/fs_701104_Whoosh-stereo-light-transition.mp3"
+        data-start="23.80"
+        data-duration="0.60"
+        data-media-start="0.30"
+        data-volume="0.72"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-s4-crash"
+        class="clip"
+        src="assets/audio/fs_856174_Subterranean-Deep-Sub-Bass-Rumble-Drop.mp3"
+        data-start="25.68"
+        data-duration="2.50"
+        data-media-start="1.00"
+        data-volume="0.58"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-cut-4"
+        class="clip"
+        src="assets/audio/fs_683101_quick-woosh.mp3"
+        data-start="31.82"
+        data-duration="0.22"
+        data-media-start="0.16"
+        data-volume="0.82"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-s5-tick"
+        class="clip"
+        src="assets/audio/fs_160678_typewriter-wav.mp3"
+        data-start="36.50"
+        data-duration="0.11"
+        data-media-start="0"
+        data-volume="0.72"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-cut-5"
+        class="clip"
+        src="assets/audio/fs_648729_Cinematic-Woosh-SFX-010-wav.mp3"
+        data-start="39.78"
+        data-duration="0.85"
+        data-media-start="0.42"
+        data-volume="0.65"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx-s6-stamp"
+        class="clip"
+        src="assets/audio/fs_470710_traditional-stamp-wav.mp3"
+        data-start="40.76"
+        data-duration="0.58"
+        data-media-start="0.49"
+        data-volume="0.78"
+        data-track-index="3"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      (async function () {
+        if (document.fonts && document.fonts.ready) {
+          try {
+            await document.fonts.ready;
+          } catch (e) {}
+        }
+        const tl = gsap.timeline({ paused: true });
+        tl.to({}, { duration: 48 }, 0);
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
