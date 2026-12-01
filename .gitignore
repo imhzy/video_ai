@@ -1,0 +1,31 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+
+# Cloned external reference repositories
+references/
+
+# Node & HyperFrames build/render outputs
+node_modules/
+**/node_modules/
+dist/
+out/
+
+# Large media / render artifacts (keep source projects, exclude heavy binaries)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+
+# OS junk
+.DS_Store
+Thumbs.db
