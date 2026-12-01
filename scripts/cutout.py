@@ -130,7 +130,7 @@ def make_cutout(
 def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser."""
     parser = argparse.ArgumentParser(
-        description="Windows portrait cutout & halftone sticker generator (replaces macOS cutout)."
+        description="Cross-platform portrait cutout & halftone sticker generator."
     )
     parser.add_argument("input", type=Path, help="Input image or video file")
     parser.add_argument(

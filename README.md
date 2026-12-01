@@ -1,91 +1,162 @@
-# Windows 11 视频剪辑与 AI 动效工作区
+# 跨平台 AI 视频剪辑与动效工作区（macOS & Windows）
 
-本工作区已针对 **Windows 11 + 32 GB RAM + NVIDIA GeForce RTX 4070 SUPER (12 GB VRAM)** 完成环境配置，开箱支持 **HyperFrames 编程动效**（剪法二）与 **数字人/真人口播精剪**（剪法三）。
+本仓库开箱集成 **HyperFrames 编程动效**（剪法二）、**数字人/真人口播精剪**（剪法三）以及面向 macOS 的 **Editroom MCP 自动化剪辑**（剪法一）全套工作流与 23 个 Agent 技能。已验证支持 **macOS (`zsh`)** 与 **Windows 11 (`PowerShell / RTX CUDA`)** 双平台协作开发。
 
 ---
 
 ## 目录结构
 
 ```text
-c:\Users\Administrator\Desktop\video\
+video_ai/
 ├── .agents/skills/          # 23 个 Agent 技能（HyperFrames 核心 6 个、vibe-motion 15 个、sound、gbro-collage-broll）
-├── .venv/                   # Python 3.10 虚拟环境（CUDA 12 版 faster-whisper、rembg、pillow、google-genai）
 ├── assets/                  # 公共素材（字体、Logo、BGM、音效等）
 ├── projects/                # 视频工程目录（一条片子一个子文件夹）
-├── references/              # 参考仓库（hyperframes-launches、SeeCut）
+│   └── us-financial-crisis-2008/  # 示例工程：2008 美国金融危机始末（含源码、字库与 CC0 音效）
 ├── scripts/
-│   ├── transcribe.py        # GPU 毫秒级逐字转写（输出 .words.json 与 .srt）
-│   └── cutout.py            # Windows 人像抠图 + 黑白网点贴纸生成（替代 macOS 抠图）
-├── GEMINI.md                # 工作区 Agent 规则（自动加载）
+│   ├── transcribe.py        # 跨平台毫秒级逐字转写（输出 .words.json 与 .srt；Windows 自动启用 CUDA）
+│   └── cutout.py            # 跨平台人像抠图 + 黑白报纸网点贴纸生成
+├── references/              # 按需克隆的外部参考仓库（已被 .gitignore 忽略）
+├── .venv/                   # 本地 Python 虚拟环境（按需在各自系统创建，不入库）
+├── requirements.txt         # 跨平台 Python 依赖清单
+├── GEMINI.md                # 工作区 Agent 规则（自动识别 macOS / Windows）
 └── README.md                # 本使用说明
 ```
 
 ---
 
-## 一键启动命令
+## macOS 快速初始化指南
 
-在**新打开的终端**（PowerShell、CMD 或 Git Bash/zsh）进入本目录后直接运行：
+在新 Mac 上克隆本仓库后，按以下步骤完成环境准备：
 
-```powershell
-cd c:\Users\Administrator\Desktop\video
-neon    # Gemini 4 Neon (High) + 自动确认权限
-# 或
-neonx   # Gemini 4 Neon (XHigh) + 自动确认权限
+### 1. 克隆仓库并安装基础工具
+
+```zsh
+git clone https://github.com/imhzy/video_ai.git
+cd video_ai
+
+brew install ffmpeg node uv
 ```
 
-> **提示**：首次切换环境或新增技能后，请确保在**新的终端 / 新建 Antigravity 会话**中打开本文件夹，以便重新加载 `.agents/skills/` 和新的环境变量 `PATH`。
+### 2. 安装 HyperFrames CLI 并自检
+
+```zsh
+npm install -g hyperframes
+hyperframes doctor
+```
+
+### 3. 创建 Python 虚拟环境
+
+```zsh
+uv venv --python 3.11
+uv pip install -r requirements.txt
+```
+
+或使用系统自带 `python3`：
+
+```zsh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+### 4. 可选：配置 `zsh` 快捷启动别名（`~/.zshrc`）
+
+```zsh
+alias neon='agy --model gemini-4-neon-high --dangerously-skip-permissions'
+alias neonx='agy --model gemini-4-neon-xhigh --dangerously-skip-permissions'
+```
+
+修改 `~/.zshrc` 后执行 `source ~/.zshrc`，再新开终端进入 `video_ai/` 目录即可通过 `neon` / `neonx` 启动。
+
+### 5. 可选：方法一 Editroom MCP（macOS 原生支持）
+
+- 下载并打开 `Editroom.app`（`robbietilton/Editroom`）。
+- 在 Antigravity 中注册本地 stdio MCP 服务器：
+  ```text
+  "/Applications/Editroom.app/Contents/MacOS/Editroom" --mcp
+  ```
+
+### 6. 可选：克隆外部参考仓库（按需）
+
+```zsh
+git clone --depth 1 https://github.com/heygen-com/hyperframes-launches.git references/hyperframes-launches
+git clone --depth 1 https://github.com/YeJe-cpu/SeeCut.git references/SeeCut
+```
+
+### 7. 预览或渲染仓库内置示例项目
+
+```zsh
+cd projects/us-financial-crisis-2008
+hyperframes preview
+# 或直接导出交付成片 out.mp4（产物不会提交到 Git）
+hyperframes render --quality delivery -o out.mp4
+```
 
 ---
 
-## 本地工具速查
+## Windows 11 说明
 
-| 用途 | 命令 |
-| --- | --- |
-| 检查 HyperFrames 环境 | `hyperframes doctor` |
-| 毫秒级逐字转写（GPU 加速） | `.venv\Scripts\python.exe scripts\transcribe.py <口播.mp4>` |
-| 人像抠图 / 报纸网点贴纸 | `.venv\Scripts\python.exe scripts\cutout.py <图片或视频> --time 1.0 --halftone --outline 8 -o cutout.png` |
-| 搜索下载 Freesound 音效 | `python .agents\skills\sound\scripts\sfx.py freesound "whoosh" --license cc0 --urls` |
+Windows 11 环境下已针对 **32 GB RAM + NVIDIA GeForce RTX 4070 SUPER (12 GB VRAM) + CUDA 12** 配置好环境：
+
+- 请在新打开的终端（PowerShell / CMD）进入工作区运行 `neon` 或 `neonx`。
+- **平台注意点**：不要调用 `python3`（会触发 Microsoft Store 空桩），请统一使用 `.venv\Scripts\python.exe`（跑脚本）或 `python`（跑标准库脚本如 `sfx.py`）。
+- **Editroom 替代方案**：`robbietilton/Editroom` 仅提供 macOS 版本，Windows 下请使用 **HyperFrames 桌面端应用**（<https://hyperframes.studio/studio/download>）或 **剪映专业版（JianYing Pro）**（可配合 [`references/SeeCut`](references/SeeCut)）。
+
+> **提示**：首次切换环境、创建 `.venv` 或新增技能后，请确保在**新的终端 / 新建 Antigravity 会话**中打开本文件夹，以便重新加载 `.agents/skills/` 和新的环境变量 `PATH`。
 
 ---
 
-## 可直接复制的提示词（Windows 适配版）
+## 本地工具速查（双平台对照）
 
-### 剪法二：Vibe Motion 动效视频
+| 用途 | macOS (`zsh`) | Windows (`PowerShell`) |
+| --- | --- | --- |
+| 检查 HyperFrames 环境 | `hyperframes doctor` | `hyperframes doctor` |
+| 毫秒级逐字转写 | `.venv/bin/python scripts/transcribe.py <口播.mp4>` | `.venv\Scripts\python.exe scripts\transcribe.py <口播.mp4>` |
+| 人像抠图 / 报纸网点贴纸 | `.venv/bin/python scripts/cutout.py <输入> --time 1.0 --halftone --outline 8 -o cutout.png` | `.venv\Scripts\python.exe scripts\cutout.py <输入> --time 1.0 --halftone --outline 8 -o cutout.png` |
+| 搜索下载 Freesound 音效 | `python3 .agents/skills/sound/scripts/sfx.py freesound "whoosh" --license cc0 --urls` | `python .agents\skills\sound\scripts\sfx.py freesound "whoosh" --license cc0 --urls` |
+
+---
+
+## 可直接复制的提示词
+
+### 剪法一：Editroom 自动化剪辑（macOS）
+
+```text
+连接到此电脑上的本地 Editroom MCP 服务器。
+使用以下确切命令注册名为 editroom 的 stdio MCP 服务器：
+"/Applications/Editroom.app/Contents/MacOS/Editroom" --mcp
+注册后，请验证 editroom 已启用且可被发现。
+
+然后读取 <素材文件夹> 里的所有素材，按下面要求剪：<描述成片要求，例如：口播放主轨、去停顿、关键词弹大字、BGM 压低>。
+同时开 5 个并发 MCP 客户端分工处理不同轨道。剪之前先量好每段素材真实时长，转场两边对齐整数帧；如果同时处理带音轨片段，把音频单独抽轨保证干净。剪完从头播放给我看，不要直接导出。
+```
+
+### 剪法二：Vibe Motion 动效视频（跨平台 HyperFrames）
 
 ```text
 用 HyperFrames 做一条 <时长> 秒、<画幅，如 16:9 或 9:16> 的动效视频，主题是 <主题>，放到 projects/<项目名>/。
 视觉参考：<references/hyperframes-launches/某目录 或 参考视频路径>，先分析它的配色、构图和动效节奏，再照着这个质感做。
-本机有 32GB 内存和 RTX 4070 SUPER，可用 2D 画布或适度的 3D 效果（但不要同时开过多独立 3D 画布）。
-做完先在关键时刻截图自己检查：文字有没有溢出或撞到别的元素、有没有空白帧、字是不是太小，修完再渲染终版。
-最后用项目里的 .agents/skills/sound 技能（使用 python，不要用 python3）给这条视频配音效和 BGM。
+2D 画布或适度的 3D 效果均可（注意不要同时开过多独立 3D WebGL 上下文）。
+做完先用 hyperframes check 与关键时刻截图自查：文字有没有溢出或撞到别的元素、有没有空白帧、字是不是太小，修完再渲染终版。
+最后用项目里的 .agents/skills/sound 技能给这条视频配音效和 BGM，并通过 hyperframes audio 核验响度与削波。
 ```
 
-### 剪法三：数字人 / 真人口播网感精剪
+### 剪法三：数字人 / 真人口播网感精剪（跨平台 HyperFrames）
 
 ```text
-1. 用 `.venv\Scripts\python.exe scripts/transcribe.py <口播.mp4>` 把口播转成逐字毫秒时间轴（.words.json 和 .srt）。后面所有切镜、弹字、音效都卡在关键词说出来的那一刻，不要卡在句首。
+1. 用当前系统的虚拟环境 Python 运行 scripts/transcribe.py <口播.mp4>（macOS 用 .venv/bin/python，Windows 用 .venv\Scripts\python.exe），把口播转成逐字毫秒时间轴（.words.json 和 .srt）。后面所有切镜、弹字、音效都卡在关键词说出来的那一刻，不要卡在句首。
 2. 看这条对标视频 <对标.mp4>，把它的剪辑风格拆成可执行的规则：几种颜色、什么句子配什么画面、字幕和贴纸放哪、节奏多快。
 3. 拿着时间轴和规则写《视觉编排表》：全屏出镜和 B-roll 每 2–3.5 秒交替，不连续超过 2 个同类镜头；出镜镜头贴纸不挡脸；每次切镜和重音都写好音效。写完先给我看。
-4. 按编排表在 projects/<项目名>/ 下用 HyperFrames 做 1080×1920、60 帧竖屏。原片用原生视频播放保证口型同步；从原片截一帧正脸，用 `.venv\Scripts\python.exe scripts/cutout.py <口播.mp4> --time 1.0 --halftone --outline 8` 做成网点贴纸。
+4. 按编排表在 projects/<项目名>/ 下用 HyperFrames 做 1080×1920、60 帧竖屏。原片用原生 <video> 播放保证口型同步；从原片截一帧正脸，用 scripts/cutout.py <口播.mp4> --time 1.0 --halftone --outline 8 做成网点贴纸。
 5. 第一版先别给我：每个镜头截图自查文字溢出、元素相撞、挡脸、露黑边，修完再渲终版；终版从头检查确认声画同步。最后用 .agents/skills/sound 配音效和 BGM，人说话时 BGM 压低并统一响度。
 ```
-
----
-
-## 关于剪法一（Editroom 自动化剪辑）的平台说明与替代方案
-
-原教程中的 **Editroom**（`robbietilton/Editroom`）目前基于 macOS 原生 Swift/Xcode 开发，GitHub Releases 仅提供 `Editroom.dmg`，**没有官方 Windows 版本**，因此本机未安装 Editroom，也未注册 `/Applications/Editroom.app/... --mcp`。
-
-Windows 下的推荐替代方案：
-1. **HyperFrames Studio**（官方跨平台桌面版，含时间轴与可视化点选微调）：<https://hyperframes.studio/studio/download>
-2. **剪映专业版（JianYing Pro）**：本机 `%LOCALAPPDATA%\JianyingPro` 已安装；若需 AI 生成可微调的多轨剪映草稿，可参考已克隆的 [`references/SeeCut`](references/SeeCut) 及其配套的 `easy-jianying` 方案。
 
 ---
 
 ## 可选参考资源（按需获取）
 
 - **124 张镜头配方卡（约 205 MB）**：如需使用可按需克隆到 `references/`：
-  ```powershell
-  git clone --depth 1 https://github.com/Vincentwei1021/video-shotcraft.git references\video-shotcraft
+  ```bash
+  git clone --depth 1 https://github.com/Vincentwei1021/video-shotcraft.git references/video-shotcraft
   ```
 - **动效灵感库**：<https://motionface.cc/>
+- **HyperFrames 桌面端应用**：<https://hyperframes.studio/studio/download>

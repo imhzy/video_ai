@@ -5,17 +5,18 @@ __pycache__/
 *.pyo
 .cache/
 
-# Cloned external reference repositories
-references/
+# Cloned external reference repositories (root-only; keep .agents/skills/**/references/)
+/references/
 
 # Node & HyperFrames build/render outputs
 node_modules/
 **/node_modules/
 **/.hyperframes/
+**/eval-report.html
 dist/
 out/
 
-# Large media / render artifacts (keep source projects, exclude heavy binaries)
+# Large media / render artifacts (keep source projects, exclude heavy binaries & rendered outputs)
 *.mp4
 *.mov
 *.mkv
@@ -27,6 +28,11 @@ out/
 *.aac
 *.flac
 
+# Keep small built-in skill SFX and active CC0 source audio assets required for project playback
+!.agents/skills/**/assets/**/*.mp3
+!projects/us-financial-crisis-2008/assets/audio/*.mp3
+
 # OS junk
 .DS_Store
+._*
 Thumbs.db

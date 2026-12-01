@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -22,13 +23,14 @@ def _format_srt_timestamp(seconds: float) -> str:
 
 
 def _cuda_ready() -> bool:
-    """Check whether CUDA devices and required cuBLAS runtime DLLs are available."""
+    """Check whether CUDA devices (and Windows cuBLAS DLL when on win32) are available."""
     try:
         if ctranslate2.get_cuda_device_count() <= 0:
             return False
-        ctypes.WinDLL("cublas64_12.dll")
+        if sys.platform == "win32":
+            ctypes.WinDLL("cublas64_12.dll")
         return True
-    except OSError:
+    except (OSError, AttributeError, RuntimeError):
         return False
 
 
