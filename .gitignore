@@ -8,6 +8,12 @@ __pycache__/
 # Local service credentials
 .env
 
+# Local video projects and production assets
+/projects/*
+!/projects/.gitkeep
+/assets/*
+!/assets/.gitkeep
+
 # Cloned external reference repositories (root-only; keep .agents/skills/**/references/)
 /references/
 
@@ -19,7 +25,7 @@ node_modules/
 dist/
 out/
 
-# Large media / render artifacts (keep source projects, exclude heavy binaries & rendered outputs)
+# Large media and render artifacts
 *.mp4
 *.mov
 *.mkv
@@ -31,9 +37,8 @@ out/
 *.aac
 *.flac
 
-# Keep small built-in skill SFX and active CC0 source audio assets required for project playback
+# Keep small built-in skill SFX
 !.agents/skills/**/assets/**/*.mp3
-!projects/us-financial-crisis-2008/assets/audio/*.mp3
 
 # OS junk
 .DS_Store
