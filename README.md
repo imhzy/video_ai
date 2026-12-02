@@ -145,6 +145,8 @@ node .agents/skills/media-use/audio/scripts/audio.mjs --hyperframes projects/项
 
 ## 可直接复制的提示词
 
+人物追思、传记类的竖屏短片可参考[人物纪念短片制作指南](docs/人物纪念短片.md)，涵盖原声取段、旁白试读、字幕对齐与成片验收。
+
 ### 剪法一：Editroom 自动化剪辑（macOS）
 
 ```text

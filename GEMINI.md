@@ -50,3 +50,4 @@ Always detect the current host OS before executing shell commands or recommendin
    - Use HyperFrames' native `<video>` playback for the A-roll talking head so lip-sync stays locked (never split A-roll into frame images).
    - Use `scripts/cutout.py` for portrait cutouts and B&W newspaper halftone stickers (or native macOS cutout when preferred on macOS).
    - Screenshot-check every shot for text overflow, collisions, face occlusion, and black borders before the final render; inspect/watch the rendered MP4 end-to-end for A/V sync; duck BGM under speech and normalize final loudness.
+5. 制作**人物纪念或传记类竖屏短片**时，参考[人物纪念短片制作指南](docs/人物纪念短片.md)安排原声、配音试读与快慢版本，优先沿用用户确认的稿本、片长和原声段落。
