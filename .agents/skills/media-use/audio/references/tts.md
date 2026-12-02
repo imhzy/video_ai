@@ -36,9 +36,11 @@ Use another voice only for a documented reason, and write the reason down.
 
 ## Available routes
 
-Gemini is an explicit alternative to the automatic provider order below. A
-request to use Gemini already chooses the provider; do not redirect that user
-to HeyGen sign-in. Read the Gemini section for its credential requirement.
+Requests for Gemini or Volcengine select that provider explicitly. For Gemini,
+see the Gemini section below. For Volcengine (火山引擎), set
+`VOLCENGINE_TTS_API_KEY` and use `provider: "volcengine"` in the shared audio
+engine. It defaults to the Seed TTS 2.0 Vivi voice and requests native word
+timings for Chinese and English.
 
 | Order | Provider          | Env trigger                                                               | Voice IDs                                                                                  | Word timestamps                           | Audio format         |
 | ----- | ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------- | -------------------- |

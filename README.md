@@ -116,6 +116,33 @@ Windows 11 环境下已针对 **32 GB RAM + NVIDIA GeForce RTX 4070 SUPER (12 GB
 
 ---
 
+## 火山引擎配音
+
+在豆包语音控制台为目标项目开通「豆包语音合成模型 2.0」，在同一项目创建 API Key。打开工作区根目录的 `.env`（新克隆的仓库需自行创建），将密钥填在 `VOLCENGINE_TTS_API_KEY=` 后并保存。该文件已由 Git 忽略，也可以使用同名环境变量。[豆包语音 API Key 管理](https://console.volcengine.com/speech/new/setting/apikeys?projectName=default)
+
+在工作区根目录运行以下任一命令。默认音色为 Vivi，使用其他 2.0 音色时加 `--voice 音色ID`。语速可用 `--speed` 调整，范围为 0.5 到 2，默认 1。
+
+```sh
+node scripts/volcengine-tts.mjs "你好，这是火山引擎配音测试。" --output out/试听.wav
+node scripts/volcengine-tts.mjs --text-file 旁白.txt --output out/旁白.wav
+```
+
+视频工程可在 `audio_request.json` 中按镜头填写台词。
+
+```json
+{
+  "provider": "volcengine",
+  "lang": "zh",
+  "lines": [{ "id": "intro", "text": "大家好，欢迎收看。" }]
+}
+```
+
+从工作区根目录执行下列命令，将 `项目名` 换成该工程的文件夹名。每句旁白的 WAV 路径、实测时长和可用的字幕时间戳都会写入工程下的 `audio_meta.json`。
+
+```sh
+node .agents/skills/media-use/audio/scripts/audio.mjs --hyperframes projects/项目名 --only tts
+```
+
 ## 可直接复制的提示词
 
 ### 剪法一：Editroom 自动化剪辑（macOS）

@@ -3,6 +3,7 @@ const VENDORS = {
   heygen: "HeyGen",
   elevenlabs: "ElevenLabs",
   gemini: "Google Gemini",
+  volcengine: "Volcengine",
   kokoro: "Kokoro (open-source, run locally)",
 };
 

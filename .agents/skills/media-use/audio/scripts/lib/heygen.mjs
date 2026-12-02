@@ -74,6 +74,7 @@ const PROJECT_ENV_KEYS = new Set([
   "HEYGEN_API_KEY",
   "HYPERFRAMES_API_KEY",
   "ELEVENLABS_API_KEY",
+  "VOLCENGINE_TTS_API_KEY",
   "GEMINI_API_KEY",
   "GOOGLE_API_KEY",
   "HYPERFRAMES_TTS_CONCURRENCY",
@@ -105,7 +106,7 @@ function inheritProjectKeyOrigins() {
   } catch {
     return;
   }
-  for (const name of [...GEMINI_CREDENTIALS, "ELEVENLABS_API_KEY"]) {
+  for (const name of [...GEMINI_CREDENTIALS, "ELEVENLABS_API_KEY", "VOLCENGINE_TTS_API_KEY"]) {
     const dir = origins?.[name];
     if (typeof dir === "string" && process.env[name] && !projectEnvValues.has(name))
       projectEnvValues.set(name, { val: process.env[name], dir });

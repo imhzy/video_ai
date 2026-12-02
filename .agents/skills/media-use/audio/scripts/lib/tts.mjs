@@ -27,10 +27,12 @@ import {
   heygenJSON,
   heygenMessage,
   noteProjectElevenLabsKey,
+  noteProjectProviderKey,
 } from "./heygen.mjs";
 import { pythonInvocation } from "./python.mjs";
 import { synthesizeGemini } from "./gemini-tts.mjs";
 import { geminiConfigured } from "./gemini-auth.mjs";
+import { synthesizeVolcengine, VOLCENGINE_VOICE, volcengineConfigured } from "./volcengine-tts.mjs";
 
 // ── provider detection ────────────────────────────────────────────────────────
 export function heygenAvailable() {
@@ -48,8 +50,13 @@ export function elevenlabsAvailable() {
 // First available provider wins; an explicit choice is honored (and validated).
 export function pickProvider(userProvider) {
   if (userProvider) {
-    if (!["heygen", "elevenlabs", "kokoro", "gemini"].includes(userProvider))
-      throw new Error(`invalid provider "${userProvider}" (heygen | elevenlabs | kokoro | gemini)`);
+    if (!["heygen", "elevenlabs", "kokoro", "gemini", "volcengine"].includes(userProvider))
+      throw new Error(`invalid provider "${userProvider}" (heygen | elevenlabs | kokoro | gemini | volcengine)`);
+    if (userProvider === "volcengine") {
+      if (!volcengineConfigured())
+        throw new Error("请在环境变量或工作区 .env 中设置 VOLCENGINE_TTS_API_KEY（豆包语音控制台的 API Key）");
+      noteProjectProviderKey("VOLCENGINE_TTS_API_KEY", "speech goes to that key's Volcengine account");
+    }
     if (userProvider === "gemini" && !geminiConfigured())
       throw new Error(
         "provider=gemini needs GEMINI_API_KEY or GOOGLE_API_KEY, or service-account credentials (GOOGLE_APPLICATION_CREDENTIALS or GCS_CREDS)",
@@ -73,6 +80,7 @@ export function pickProvider(userProvider) {
 // their own defaults.
 export async function resolveVoiceId({ provider, userVoice, lang = "en" }) {
   if (userVoice) return userVoice;
+  if (provider === "volcengine") return VOLCENGINE_VOICE;
   if (provider === "gemini") return "Kore";
   if (provider === "elevenlabs") return "21m00Tcm4TlvDq8ikWAM"; // Rachel
   if (provider === "kokoro") {
@@ -307,6 +315,7 @@ export async function synthesizeOne({
   hyperframesDir,
 }) {
   if (provider === "heygen") return synthesizeHeygen({ text, voiceId, lang, speed, wavAbs });
+  if (provider === "volcengine") return synthesizeVolcengine({ text, voiceId, lang, speed, wavAbs });
   if (provider === "gemini")
     return synthesizeGemini({ text, voiceId, model, style, speed, wavAbs });
   if (provider === "elevenlabs") {
