@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { pickProvider, resolveVoiceId, synthesizeOne } from "./tts.mjs";
 import { synthesizeVolcengine, VOLCENGINE_VOICE, volcengineConfigured } from "./volcengine-tts.mjs";
 
 const key = "synthetic-tts-key";
@@ -33,6 +34,28 @@ function streamedEvents(source) {
     },
   }));
 }
+
+test("Chinese narration uses Yunzhou at 1.18x and respects provider, speaker and speed overrides", async (t) => {
+  const args = fixture(t);
+  const lang = "zh-CN";
+  const provider = pickProvider("auto", { lang });
+  assert.equal(provider, "volcengine");
+  assert.equal(pickProvider("kokoro", { lang }), "kokoro");
+  const voiceId = await resolveVoiceId({ provider, lang });
+  assert.equal(voiceId, "zh_male_m191_uranus_bigtts");
+
+  const requests = [];
+  t.mock.method(globalThis, "fetch", async (_, options) => {
+    const { speaker, audio_params } = JSON.parse(options.body).req_params;
+    requests.push([speaker, audio_params.speech_rate]);
+    return new Response('event: 352\ndata: {"code":0,"data":"AAA="}\n\n' + done);
+  });
+  for (const overrides of [{}, { speed: 1 }, { voiceId: "another-voice" }, { lang: "en" }]) {
+    const result = await synthesizeOne({ ...args, provider, lang, voiceId, ...overrides });
+    assert.equal(result.ok, true, result.error);
+  }
+  assert.deepEqual(requests, [[voiceId, 18], [voiceId, 0], ["another-voice", 0], [voiceId, 0]]);
+});
 
 test("requests Doubao 2.0, joins fragmented PCM into a WAV, and uses native word timings", async (t) => {
   const args = fixture(t);

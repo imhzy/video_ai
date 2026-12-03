@@ -2,8 +2,8 @@ import "../../../scripts/lib/windows-exe-search.mjs";
 import { fetchMedia } from "../../../scripts/lib/media-fetch.mjs";
 import { refuseUnderLimit } from "../../../scripts/lib/credit-limit.mjs";
 import { replaceFile } from "../../../scripts/lib/manifest.mjs";
-// tts.mjs — multi-provider TTS for the media audio engine. The provider chain,
-// auto-detected from env, is the one documented in ../SKILL.md:
+// tts.mjs — multi-provider TTS for the media audio engine. After the
+// workspace's Chinese narration preference, auto-detection tries:
 //
 //   1. HeyGen (Starfish)  — $HEYGEN_API_KEY / $HYPERFRAMES_API_KEY / ~/.hyperframes.
 //        Direct v3 REST (NOT `hyperframes tts`, which in the published build is
@@ -32,7 +32,12 @@ import {
 import { pythonInvocation } from "./python.mjs";
 import { synthesizeGemini } from "./gemini-tts.mjs";
 import { geminiConfigured } from "./gemini-auth.mjs";
-import { synthesizeVolcengine, VOLCENGINE_VOICE, volcengineConfigured } from "./volcengine-tts.mjs";
+import {
+  synthesizeVolcengine,
+  usesDefaultChineseVoice,
+  VOLCENGINE_VOICE,
+  volcengineConfigured,
+} from "./volcengine-tts.mjs";
 
 // ── provider detection ────────────────────────────────────────────────────────
 export function heygenAvailable() {
@@ -48,7 +53,10 @@ export function elevenlabsAvailable() {
 }
 
 // First available provider wins; an explicit choice is honored (and validated).
-export function pickProvider(userProvider) {
+export function pickProvider(requestedProvider, { lang = "en", voice } = {}) {
+  let userProvider = requestedProvider === "auto" ? undefined : requestedProvider;
+  if (!userProvider && usesDefaultChineseVoice(lang, voice) && volcengineConfigured())
+    userProvider = "volcengine";
   if (userProvider) {
     if (!["heygen", "elevenlabs", "kokoro", "gemini", "volcengine"].includes(userProvider))
       throw new Error(`invalid provider "${userProvider}" (heygen | elevenlabs | kokoro | gemini | volcengine)`);
@@ -308,14 +316,16 @@ export async function synthesizeOne({
   text,
   voiceId,
   lang = "en",
-  speed = 1.0,
+  speed: requestedSpeed,
   model,
   style,
   wavAbs,
   hyperframesDir,
 }) {
+  if (provider === "volcengine")
+    return synthesizeVolcengine({ text, voiceId, lang, speed: requestedSpeed, wavAbs });
+  const speed = requestedSpeed ?? 1;
   if (provider === "heygen") return synthesizeHeygen({ text, voiceId, lang, speed, wavAbs });
-  if (provider === "volcengine") return synthesizeVolcengine({ text, voiceId, lang, speed, wavAbs });
   if (provider === "gemini")
     return synthesizeGemini({ text, voiceId, model, style, speed, wavAbs });
   if (provider === "elevenlabs") {

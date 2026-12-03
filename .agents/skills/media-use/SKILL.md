@@ -33,7 +33,7 @@ It prints one line, `resolved <id> → <path> (<type>, <metadata>)`. List reusab
 
 **Sign in.** Every time a request needs a HeyGen model or the catalog, run `npx hyperframes auth status` first. Not signed in: tell the person in one line that sign-in is free and gives the music catalog, asset search and 3 min of Voice Turbo a month on the Free plan, ask them to type an exclamation mark and `npx hyperframes auth login` in the prompt, and wait until they say it is done. Use local tools only when the person asks, not as a fallback.
 
-For 火山引擎 / 豆包语音配音, select `provider: "volcengine"` in the shared audio engine and use the person's speech API key. See [Audio engine](references/audio.md).
+中文解说默认使用豆包「云舟 2.0」青年男声（`zh_male_m191_uranus_bigtts`），语速 1.18 倍。用户指定音色或语速时，以当次要求为准。按连贯段落录制，用已确认的开场干声校准补录，再按实际字音安排字幕和动作。[配音引擎与试听](references/audio.md)
 
 **Host apps.** Inside an app with its own media tools, use those first. When `HEYGEN_API_BASE` is set, the host pays: don't ask for a sign-in; relay a refused call's message as written and stop.
 

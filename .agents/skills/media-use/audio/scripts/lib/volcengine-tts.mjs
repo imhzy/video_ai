@@ -3,9 +3,14 @@ import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { replaceFile } from "../../../scripts/lib/link-safe-write.mjs";
 
-export const VOLCENGINE_VOICE = "zh_female_vv_uranus_bigtts";
+export const VOLCENGINE_VOICE = "zh_male_m191_uranus_bigtts";
+export const VOLCENGINE_NARRATION_SPEED = 1.18;
 const ENDPOINT = "https://openspeech.bytedance.com/api/v3/tts/unidirectional/sse";
 const SAMPLE_RATE = 24000;
+
+export function usesDefaultChineseVoice(lang, voiceId) {
+  return /^zh(?:[-_]|$)/i.test(lang) && (!voiceId || voiceId === VOLCENGINE_VOICE);
+}
 
 export function volcengineConfigured() {
   return Boolean(process.env.VOLCENGINE_TTS_API_KEY?.trim());
@@ -66,7 +71,11 @@ function serviceError(payload) {
 }
 
 export async function synthesizeVolcengine(
-  { text, voiceId = VOLCENGINE_VOICE, speed = 1, lang = "zh", wavAbs },
+  {
+    text, voiceId = VOLCENGINE_VOICE, lang = "zh",
+    speed = usesDefaultChineseVoice(lang, voiceId) ? VOLCENGINE_NARRATION_SPEED : 1,
+    wavAbs,
+  },
   { fetchImpl = fetch } = {},
 ) {
   const key = process.env.VOLCENGINE_TTS_API_KEY?.trim();

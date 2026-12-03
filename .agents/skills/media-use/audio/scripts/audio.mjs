@@ -112,9 +112,9 @@ try {
 }
 const lines = Array.isArray(request.lines) ? request.lines : [];
 const lang = langOverride || request.lang || "en";
-const speedInput = speedOverride ?? request.speed ?? 1;
-const speed = Number(speedInput);
-if (!(speed > 0 && speed <= 3))
+const speedInput = speedOverride ?? request.speed;
+const requestedSpeed = speedInput == null ? undefined : Number(speedInput);
+if (requestedSpeed !== undefined && !(requestedSpeed > 0 && requestedSpeed <= 3))
   die(`speed must be above 0 and at most 3, got ${JSON.stringify(speedInput)}`);
 
 // ── env + HeyGen availability (the single switch) ─────────────────────────────
@@ -152,16 +152,15 @@ if (only.has("tts") && lines.length) {
     die(e.message);
   }
   if (lines.some((l) => !l.audio)) {
+    const userVoice = voiceOverride || request.voice;
     try {
-      ttsProvider = pickProvider(
-        providerOverride || (request.provider === "auto" ? null : request.provider),
-      );
+      ttsProvider = pickProvider(providerOverride || request.provider, { lang, voice: userVoice });
     } catch (e) {
       die(e.message);
     }
     voiceId = await resolveVoiceId({
       provider: ttsProvider,
-      userVoice: voiceOverride || request.voice,
+      userVoice,
       lang,
     });
   } else {
@@ -172,6 +171,7 @@ if (only.has("tts") && lines.length) {
   // A line with `audio` is the person's own recording (path inside the project), with optional
   // `words`; `speed` applies to it like to a generated voice. Returns synthesizeOne's shape.
   const useRecording = (line, abs) => {
+    const speed = requestedSpeed ?? 1;
     const made = stretchToWav(recordings.get(String(line.id)), abs, speed);
     if (!made.ok) return made;
     try {
@@ -197,7 +197,7 @@ if (only.has("tts") && lines.length) {
           text,
           voiceId,
           lang,
-          speed,
+          speed: requestedSpeed,
           model: flag("tts-model", request.tts_model),
           style: flag("style", line.style ?? request.style),
           wavAbs: abs,

@@ -8,6 +8,7 @@ import {
 } from "../.agents/skills/media-use/audio/scripts/lib/heygen.mjs";
 import {
   synthesizeVolcengine,
+  VOLCENGINE_NARRATION_SPEED,
   VOLCENGINE_VOICE,
   volcengineConfigured,
 } from "../.agents/skills/media-use/audio/scripts/lib/volcengine-tts.mjs";
@@ -22,7 +23,7 @@ const help = `用火山引擎豆包语音合成生成 WAV 配音。
   --text-file <文件>    从 UTF-8 文稿读取，与命令行文本二选一
   --output, -o <文件>   WAV 输出路径，默认 out/volcengine-tts.wav
   --voice <音色 ID>     默认 ${VOLCENGINE_VOICE}
-  --speed <倍率>        0.5 到 2，默认 1
+  --speed <倍率>        0.5 到 2，默认云舟旁白 ${VOLCENGINE_NARRATION_SPEED} 倍
   --help, -h            显示帮助
 
 在环境变量或工作区根目录的 .env 文件中设置 VOLCENGINE_TTS_API_KEY。`;
@@ -34,7 +35,7 @@ async function main() {
       "text-file": { type: "string" },
       output: { type: "string", short: "o", default: "out/volcengine-tts.wav" },
       voice: { type: "string", default: VOLCENGINE_VOICE },
-      speed: { type: "string", default: "1" },
+      speed: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
   });
@@ -49,8 +50,8 @@ async function main() {
   if (!validInput) {
     throw new Error("请输入一段用引号括起来的文本，或用 --text-file 指定一份 UTF-8 文稿。");
   }
-  const speed = Number(values.speed);
-  if (!Number.isFinite(speed) || speed < 0.5 || speed > 2) {
+  const speed = values.speed === undefined ? undefined : Number(values.speed);
+  if (speed !== undefined && (!Number.isFinite(speed) || speed < 0.5 || speed > 2)) {
     throw new Error("--speed 必须为 0.5 到 2 之间的数字。");
   }
   const voiceId = values.voice.trim();

@@ -4,7 +4,7 @@
 `--provider` or `--words` flag. For HeyGen audio plus word timestamps, use the
 bundled `heygen-tts.mjs` script below.
 
-> **Run the Preflight first — no credential is not a green light to silently use the local voice.** Before generating a voiceover, complete the sign-in **Preflight** (see `../../SKILL.md` → Preflight): run `npx hyperframes auth status`, recommend signing in, and **STOP for the user's choice** (sign in for HeyGen voices, or continue offline with local Kokoro). This applies to a one-off "generate a voiceover" request just as much as inside a full workflow.
+For a HeyGen voice, run the sign-in check in the [media skill](../../SKILL.md). For the workspace's Chinese narrator, use the Volcengine route below.
 
 ## Narrating a HyperFrames docs video
 
@@ -36,11 +36,12 @@ Use another voice only for a documented reason, and write the reason down.
 
 ## Available routes
 
-Requests for Gemini or Volcengine select that provider explicitly. For Gemini,
+Requests can select Gemini or Volcengine explicitly. For Gemini,
 see the Gemini section below. For Volcengine (火山引擎), set
 `VOLCENGINE_TTS_API_KEY` and use `provider: "volcengine"` in the shared audio
-engine. It defaults to the Seed TTS 2.0 Vivi voice and requests native word
-timings for Chinese and English.
+engine. The provider returns word timings for Chinese and English. The
+[audio engine guide](../../references/audio.md) lists the workspace's Chinese
+voice and speed, request overrides and a sample audition command.
 
 | Order | Provider          | Env trigger                                                               | Voice IDs                                                                                  | Word timestamps                           | Audio format         |
 | ----- | ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------- | -------------------- |
