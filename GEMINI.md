@@ -34,6 +34,8 @@ Always detect the current host OS before executing shell commands or recommendin
 
 ## Project Organization & Video Production Rules
 
+**中国大陆抖音发布安全（全流程强制）**：所有视频默认遵守[抖音内容安全规范](docs/抖音内容安全规范.md)。生成前、渲染前和交付前审核文案、语音、字幕、图像、视频、封面和发布表达；避开非必要高风险内容，保证事实、授权及 AI 标识准确，不规避审核。有实质风险时停止交付并请用户复核。
+
 1. **One Folder Per Video**: Create every new video project inside `projects/<video-name>/`. Commit clean source milestones with `git commit` before switching machines or running `/clear`.
 2. **Method 1 (`Editroom` MCP / Timeline GUI)**:
    - On **macOS**, when `Editroom.app` is installed and running, register and drive its stdio MCP server (`/Applications/Editroom.app/Contents/MacOS/Editroom --mcp`): measure exact media durations first, align cuts/transitions to integer frames, separate spoken audio when using concurrent cursors, and hand back the editable timeline.
