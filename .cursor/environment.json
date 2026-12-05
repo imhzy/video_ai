@@ -1,0 +1,4 @@
+{
+  "name": "video_ai",
+  "install": "bash scripts/setup-env.sh"
+}
