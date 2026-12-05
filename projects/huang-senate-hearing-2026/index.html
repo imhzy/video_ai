@@ -1,0 +1,96 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-composition-variables='[
+    {"id":"paper","type":"color","label":"卷宗纸","default":"#D7E0D8"},
+    {"id":"ink","type":"color","label":"墨色","default":"#14211C"},
+    {"id":"stamp","type":"color","label":"印章红","default":"#9B1B14"},
+    {"id":"hearing-date","type":"string","label":"公开听证日期","default":"12月3日"},
+    {"id":"quote-accent","type":"string","label":"原话重点","default":"电脑被走私"},
+    {"id":"next-date","type":"string","label":"下一场日期","default":"12月10日"},
+    {"id":"next-time","type":"string","label":"华盛顿时间","default":"14:00"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>黄仁勋的公开听证</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "FZCuHeiSong";
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: block;
+        src: url("assets/fonts/FZCuHeiSong.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "NotoSansSC";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--paper, #d7e0d8);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--paper, #d7e0d8);
+      }
+      .scene-host { position: absolute; inset: 0; }
+      #s1-docket { z-index: 1; }
+      #s2-title { z-index: 2; }
+      #s3-quote { z-index: 3; }
+      #s4-line { z-index: 4; }
+      #s5-compliance { z-index: 5; }
+      #s6-closed { z-index: 6; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="45"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="s1-docket" class="clip scene-host" data-composition-id="s1-docket" data-composition-src="compositions/s1-docket.html" data-start="0" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s2-title" class="clip scene-host" data-composition-id="s2-title" data-composition-src="compositions/s2-title.html" data-start="7" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s3-quote" class="clip scene-host" data-composition-id="s3-quote" data-composition-src="compositions/s3-quote.html" data-start="13.5" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s4-line" class="clip scene-host" data-composition-id="s4-line" data-composition-src="compositions/s4-line.html" data-start="22.5" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s5-compliance" class="clip scene-host" data-composition-id="s5-compliance" data-composition-src="compositions/s5-compliance.html" data-start="31.5" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s6-closed" class="clip scene-host" data-composition-id="s6-closed" data-composition-src="compositions/s6-closed.html" data-start="38" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <audio id="sfx-name" class="clip" src="assets/audio/fs_160678_typewriter-wav.mp3" data-start="0.52" data-duration="0.15" data-volume="0.72" data-track-index="2"></audio>
+      <audio id="sfx-page-2" class="clip" src="assets/audio/fs_484920_Page-Slides-1.mp3" data-start="6.723" data-duration="0.55" data-media-start="4.9" data-volume="0.66" data-track-index="2"></audio>
+      <audio id="sfx-whoosh-3" class="clip" src="assets/audio/fs_683101_quick-woosh.mp3" data-start="13.433" data-duration="0.4" data-media-start="0.12" data-volume="0.58" data-track-index="2"></audio>
+      <audio id="sfx-quote" class="clip" src="assets/audio/fs_160678_typewriter-wav.mp3" data-start="15.48" data-duration="0.15" data-volume="0.7" data-track-index="2"></audio>
+      <audio id="sfx-whoosh-4" class="clip" src="assets/audio/fs_701104_Whoosh-stereo-light-transition.mp3" data-start="22.363" data-duration="0.5" data-media-start="0.3" data-volume="0.55" data-track-index="2"></audio>
+      <audio id="sfx-stamp-4" class="clip" src="assets/audio/fs_470710_traditional-stamp-wav.mp3" data-start="25.233" data-duration="0.72" data-media-start="0.36" data-volume="0.78" data-track-index="2"></audio>
+      <audio id="sfx-whoosh-5" class="clip" src="assets/audio/fs_648729_Cinematic-Woosh-SFX-010-wav.mp3" data-start="31.343" data-duration="0.55" data-media-start="0.42" data-volume="0.52" data-track-index="2"></audio>
+      <audio id="sfx-page-6" class="clip" src="assets/audio/fs_484920_Page-Slides-1.mp3" data-start="37.723" data-duration="0.55" data-media-start="4.9" data-volume="0.66" data-track-index="2"></audio>
+      <audio id="sfx-stamp-6" class="clip" src="assets/audio/fs_470710_traditional-stamp-wav.mp3" data-start="38.583" data-duration="0.72" data-media-start="0.36" data-volume="0.8" data-track-index="2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (async function () {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+        const tl = gsap.timeline({ paused: true });
+        tl.to({}, { duration: 45 }, 0);
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
